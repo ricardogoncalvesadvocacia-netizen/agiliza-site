@@ -11,6 +11,7 @@ import json, os, sys, shutil, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from home_v3 import home_body
 from portal_v3 import comprador_body, fornecedor_body, central_body
+from radar_v3 import radar_body
 
 PREVIEW = '--preview' in sys.argv
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -55,7 +56,7 @@ I = {
 }
 
 # ---------- navegação ----------
-NAV = [('para-fornecedores','Fornecedores'),('para-compradores','Compradores'),('gov-digital','Gov Digital'),('supply','Supply'),('central','Central'),('sobre','Sobre')]
+NAV = [('para-fornecedores','Fornecedores'),('para-compradores','Compradores'),('gov-digital','Gov Digital'),('supply','Supply'),('radar','Radar'),('central','Central'),('sobre','Sobre')]
 
 def rel(depth):
     return '../' * depth
@@ -91,7 +92,7 @@ def footer(depth):
     <address>Agiliza Consultoria e Gestão Ltda.<br>CNPJ 44.167.060/0001-79<br>São Luís – MA · desde 2021</address>
    </div>
    <div><h2>Frentes</h2><ul><li><a href="{L('gov-digital')}">Agiliza Gov Digital</a></li><li><a href="{L('supply')}">Agiliza Supply</a></li><li><a href="{L('como-trabalhamos')}">Como trabalhamos</a></li></ul></div>
-   <div><h2>Portal</h2><ul><li><a href="{L('para-fornecedores')}">Portal do fornecedor</a></li><li><a href="{L('para-compradores')}">Portal do comprador</a></li><li><a href="{L('central')}">Central de conhecimento</a></li><li><a href="{L('sobre')}#dados-cadastrais">Dados cadastrais</a></li></ul></div>
+   <div><h2>Portal</h2><ul><li><a href="{L('para-fornecedores')}">Portal do fornecedor</a></li><li><a href="{L('para-compradores')}">Portal do comprador</a></li><li><a href="{L('radar')}">Radar de oportunidades</a></li><li><a href="{L('central')}">Central de conhecimento</a></li><li><a href="{L('sobre')}#dados-cadastrais">Dados cadastrais</a></li></ul></div>
    <div><h2>Institucional</h2><ul><li><a href="{L('governanca')}">Governança e integridade</a></li><li><a href="{L('privacidade')}">Política de privacidade</a></li><li><a href="{L('canal-de-relato')}">Canal de relato</a></li><li><a href="{L('contato')}">Contato</a></li></ul></div>
   </div>
   <div class="legal"><span>© 2026 Agiliza Consultoria e Gestão Ltda. Todos os direitos reservados.</span><span>Este site não usa cookies de rastreamento nem pixels de publicidade.</span></div>
@@ -333,6 +334,10 @@ add('para-fornecedores','Portal do fornecedor',
 add('central','Central de conhecimento',
  'Guias rápidos da Lei 14.133/2021, glossário de compras públicas e diretório de links oficiais, organizados pela Agiliza.',
  central_body(link, I, faq, crumbs), cur='central')
+
+add('radar','Radar de oportunidades',
+ 'Radar da Agiliza: contratações públicas com propostas em aberto, lidas ao vivo da API pública do PNCP, com filtros por estado, esfera e palavra-chave.',
+ radar_body(link, I, faq, crumbs), cur='radar')
 
 # ================= COMO TRABALHAMOS =================
 add('como-trabalhamos','Como trabalhamos',

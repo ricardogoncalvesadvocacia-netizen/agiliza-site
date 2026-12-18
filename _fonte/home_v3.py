@@ -95,6 +95,7 @@ def home_body(link, I, faq, FAQ_HOME):
   <div class="portal-tiles">
    <a class="ptile pt-f" href="{L('para-fornecedores')}"><span class="pt-ic">{I['people']}</span><span class="pt-k">Portal do fornecedor</span><b>Prepare-se para atender demandas reais</b><span class="pt-d">Checklist de documentação, como funciona e links oficiais.</span><span class="pt-go" aria-hidden="true">→</span></a>
    <a class="ptile pt-c" href="{L('para-compradores')}"><span class="pt-ic">{I['doc']}</span><span class="pt-k">Portal do comprador</span><b>Monte a sua especificação de compra</b><span class="pt-d">Ferramenta gratuita que roda no seu navegador.</span><span class="pt-go" aria-hidden="true">→</span></a>
+   <a class="ptile pt-r" href="{L('radar')}"><span class="pt-ic">{I['search']}</span><span class="pt-k">Radar de oportunidades</span><b>Contratações abertas, ao vivo do PNCP</b><span class="pt-d">Filtre por estado, esfera e palavra-chave.</span><span class="pt-go" aria-hidden="true">→</span></a>
    <a class="ptile pt-k2" href="{L('central')}"><span class="pt-ic">{I['search']}</span><span class="pt-k">Central de conhecimento</span><b>Lei 14.133, glossário e links oficiais</b><span class="pt-d">Guias rápidos com a fonte de cada informação.</span><span class="pt-go" aria-hidden="true">→</span></a>
   </div>
  </div>

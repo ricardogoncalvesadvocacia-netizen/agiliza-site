@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de oportunidades | Agiliza Consultoria e Gestão</title>
+<meta name="description" content="Radar da Agiliza: contratações públicas com propostas em aberto, lidas ao vivo da API pública do PNCP, com filtros por estado, esfera e palavra-chave.">
+<link rel="canonical" href="https://agilizaconsultoria.com.br/radar/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#022c44">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Agiliza Consultoria e Gestão">
+<meta property="og:title" content="Radar de oportunidades | Agiliza Consultoria e Gestão">
+<meta property="og:description" content="Radar da Agiliza: contratações públicas com propostas em aberto, lidas ao vivo da API pública do PNCP, com filtros por estado, esfera e palavra-chave.">
+<meta property="og:url" content="https://agilizaconsultoria.com.br/radar/">
+<meta property="og:image" content="https://agilizaconsultoria.com.br/assets/img/og-agiliza.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/favicon-180.png">
+<link rel="preload" href="../assets/fonts/fira-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/fira-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Agiliza Consultoria e Gestão", "legalName": "Agiliza Consultoria e Gestão Ltda.", "taxID": "44.167.060/0001-79", "foundingDate": "2021-11-09", "url": "https://agilizaconsultoria.com.br/", "logo": "https://agilizaconsultoria.com.br/assets/img/logo.png", "email": "contato@agilizaconsultoria.com.br", "address": {"@type": "PostalAddress", "addressLocality": "São Luís", "addressRegion": "MA", "addressCountry": "BR"}, "areaServed": "BR"}</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+ <div class="wrap bar">
+  <a class="brand" href="../" aria-label="Agiliza Consultoria e Gestão, página inicial"><img src="../assets/img/logo.png" alt="Agiliza Consultoria e Gestão" width="156" height="48"></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="nav" id="menu" aria-label="Principal"><ul><li><a href="../para-fornecedores/">Fornecedores</a></li><li><a href="../para-compradores/">Compradores</a></li><li><a href="../gov-digital/">Gov Digital</a></li><li><a href="../supply/">Supply</a></li><li><a href="../radar/" aria-current="page">Radar</a></li><li><a href="../central/">Central</a></li><li><a href="../sobre/">Sobre</a></li><li class="nav-cta"><a href="../contato/">Contato</a></li></ul></nav>
+ </div>
+</header>
+<main id="conteudo" tabindex="-1">
+<section class="portal-head">
+ <div class="wrap">
+  <nav class="crumbs" aria-label="Trilha de navegação"><ol><li><a href="../">Início</a></li><li aria-current="page">Radar de oportunidades</li></ol></nav>
+  <span class="eyebrow">Consulta pública ao PNCP</span>
+  <h1>Radar de oportunidades</h1>
+  <p class="lead">Contratações públicas com recebimento de propostas em aberto, lidas ao vivo do Portal Nacional de Contratações Públicas (PNCP).</p>
+  <p class="pill-status"><span class="ps-dot" aria-hidden="true"></span>Dados oficiais, consultados no momento do acesso</p>
+  <div class="ph-actions"><a class="btn btn-blue" href="#radar">Consultar agora</a><a class="btn btn-line" href="#como-ler">Como ler os dados</a></div>
+ </div>
+</section>
+<section class="section" id="radar">
+ <div class="wrap">
+  <form class="radar-form" data-radar-form>
+   <div><label for="r-uf">Estado</label><select id="r-uf" name="uf"><option value="MA" selected>MA</option><option value="DF">DF</option><option value="PI">PI</option><option value="PA">PA</option><option value="TO">TO</option><option value="CE">CE</option><option value="BA">BA</option><option value="PE">PE</option><option value="SP">SP</option><option value="RJ">RJ</option><option value="MG">MG</option></select></div>
+   <div><label for="r-esfera">Esfera</label><select id="r-esfera" name="esfera"><option value="F" selected>Federal</option><option value="">Todas</option><option value="E">Estadual</option><option value="M">Municipal</option></select></div>
+   <div class="grow"><label for="r-q">Palavra-chave no objeto</label><input id="r-q" name="q" type="search" placeholder="Ex.: software, licença, nuvem, curso"></div>
+   <div class="r-btn"><button class="btn btn-blue" type="submit">Consultar</button></div>
+  </form>
+  <p class="radar-status" data-radar-status aria-live="polite">Escolha os filtros e clique em Consultar. A busca lê até 250 registros do PNCP.</p>
+  <div class="radar-list" data-radar-list></div>
+  <noscript><p class="small-note">O radar precisa de JavaScript. Você pode consultar diretamente em <a href="https://pncp.gov.br/app/editais">pncp.gov.br</a>.</p></noscript>
+ </div>
+</section>
+
+<section class="section soft" id="como-ler">
+ <div class="wrap">
+  <div class="head3"><span class="eyebrow">Como ler os dados</span><h2>O que o radar mostra e o que ele não mostra</h2></div>
+  <div class="guides">
+   <article class="guide"><h3>De onde vêm</h3><p>Da API pública de consultas do PNCP, endpoint de contratações com período de propostas em aberto. A consulta sai do seu navegador direto para o PNCP.</p><span class="src">Fonte: pncp.gov.br/api/consulta</span></article>
+   <article class="guide"><h3>Datas</h3><p>Encerramento é a data informada pelo órgão para o fim do recebimento de propostas. Confirme sempre no edital, que pode ter sido alterado.</p><span class="src">Fonte: edital publicado no PNCP</span></article>
+   <article class="guide"><h3>Valores</h3><p>Valor estimado é o informado pelo órgão. Não é preço de referência da Agiliza nem promessa de contratação.</p><span class="src">Fonte: campo valorTotalEstimado do PNCP</span></article>
+   <article class="guide"><h3>Limites</h3><p>O radar não substitui a leitura do edital, não indica participação da Agiliza e pode ficar indisponível se o PNCP estiver fora do ar.</p><span class="src">Conteúdo informativo</span></article>
+  </div>
+  <p class="small-note" style="margin-top:var(--s5)">A Agiliza não é órgão público, não representa o PNCP e não oferece, garante ou intermedeia participação nas contratações listadas.</p>
+ </div>
+</section>
+</main>
+<footer class="site-footer">
+ <div class="wrap">
+  <div class="foot">
+   <div>
+    <img src="../assets/img/logo_branca.png" alt="Agiliza Consultoria e Gestão" width="156" height="48">
+    <address>Agiliza Consultoria e Gestão Ltda.<br>CNPJ 44.167.060/0001-79<br>São Luís – MA · desde 2021</address>
+   </div>
+   <div><h2>Frentes</h2><ul><li><a href="../gov-digital/">Agiliza Gov Digital</a></li><li><a href="../supply/">Agiliza Supply</a></li><li><a href="../como-trabalhamos/">Como trabalhamos</a></li></ul></div>
+   <div><h2>Portal</h2><ul><li><a href="../para-fornecedores/">Portal do fornecedor</a></li><li><a href="../para-compradores/">Portal do comprador</a></li><li><a href="../radar/">Radar de oportunidades</a></li><li><a href="../central/">Central de conhecimento</a></li><li><a href="../sobre/#dados-cadastrais">Dados cadastrais</a></li></ul></div>
+   <div><h2>Institucional</h2><ul><li><a href="../governanca/">Governança e integridade</a></li><li><a href="../privacidade/">Política de privacidade</a></li><li><a href="../canal-de-relato/">Canal de relato</a></li><li><a href="../contato/">Contato</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Agiliza Consultoria e Gestão Ltda. Todos os direitos reservados.</span><span>Este site não usa cookies de rastreamento nem pixels de publicidade.</span></div>
+ </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
