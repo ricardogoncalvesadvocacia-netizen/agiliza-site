@@ -8,6 +8,8 @@ Uso:
 Edite os textos aqui e rode de novo. Não há dependências além do Python 3.
 """
 import json, os, sys, shutil, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from home_v3 import home_body
 
 PREVIEW = '--preview' in sys.argv
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -72,7 +74,7 @@ def header(cur, depth):
     return f'''<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header">
  <div class="wrap bar">
-  <a class="brand" href="{home}" aria-label="Agiliza Consultoria e Gestão, página inicial"><img src="{rel(depth)}assets/img/logo_branca.png" alt="Agiliza Consultoria e Gestão" width="241" height="46"></a>
+  <a class="brand" href="{home}" aria-label="Agiliza Consultoria e Gestão, página inicial"><img src="{rel(depth)}assets/img/logo.png" alt="Agiliza Consultoria e Gestão" width="156" height="48"></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">{I['menu']}</button>
   <nav class="nav" id="menu" aria-label="Principal"><ul>{items}{cta}</ul></nav>
  </div>
@@ -84,7 +86,7 @@ def footer(depth):
  <div class="wrap">
   <div class="foot">
    <div>
-    <img src="{rel(depth)}assets/img/logo_branca.png" alt="Agiliza Consultoria e Gestão" width="220" height="42" loading="lazy">
+    <img src="{rel(depth)}assets/img/logo_branca.png" alt="Agiliza Consultoria e Gestão" width="156" height="48">
     <address>Agiliza Consultoria e Gestão Ltda.<br>CNPJ 44.167.060/0001-79<br>São Luís – MA · desde 2021</address>
    </div>
    <div><h2>Frentes</h2><ul><li><a href="{L('gov-digital')}">Agiliza Gov Digital</a></li><li><a href="{L('supply')}">Agiliza Supply</a></li><li><a href="{L('como-trabalhamos')}">Como trabalhamos</a></li></ul></div>
@@ -100,7 +102,7 @@ def crumbs(title, depth):
 
 def page_head(title, lead, depth, kicker=''):
     k = f'<span class="kicker">{kicker}</span>' if kicker else ''
-    return f'<section class="page-head dark"><div class="wrap">{crumbs(title, depth)}{k}<h1>{title}</h1><p class="lead">{lead}</p></div></section>'
+    return f'<section class="page-head"><div class="wrap">{crumbs(title, depth)}{k}<h1>{title}</h1><p class="lead">{lead}</p></div></section>'
 
 def doc(slug, title, desc, body, depth, cur=None, ld_extra=None):
     url = DOMAIN + '/' + (slug + '/' if slug else '')
@@ -239,83 +241,7 @@ FAQ_HOME = [
 ]
 add('', 'Agiliza Consultoria e Gestão | Da necessidade à solução',
  'Consultoria e gestão em compras públicas e corporativas, orientada pela demanda, com método, integridade e tecnologia. São Luís – MA, desde 2021.',
- f'''<section class="hero">
- <div class="wrap">
-  <div>
-   <span class="kicker">Consultoria e gestão em compras</span>
-   <h1>Da necessidade à solução.</h1>
-   <p class="lead">Primeiro entendemos quem compra e o que precisa; depois buscamos quem fornece. Cada etapa com fonte, data e evidência.</p>
-   <div class="doors">
-    <a class="door door-a" href="{link('para-compradores',D)}"><b>Sou comprador</b><span>Como tratamos uma necessidade de compra</span></a>
-    <a class="door door-b" href="{link('para-fornecedores',D)}"><b>Sou fornecedor</b><span>Qual é o papel do fornecedor no método</span></a>
-   </div>
-   <p class="gov-link">Atua em compras públicas? <a href="{link('gov-digital',D)}">Conheça a Agiliza Gov Digital</a></p>
-  </div>
-  {HERO_ART}
- </div>
-</section>
-<section class="idbar" aria-label="Identificação da empresa">
- <div class="wrap">
-  <div><b>Agiliza Consultoria e Gestão Ltda.</b>razão social</div>
-  <div><b>44.167.060/0001-79</b>CNPJ</div>
-  <div><b>São Luís – MA</b>sede</div>
-  <div><b>Desde 2021</b>fundação</div>
- </div>
-</section>
-<section class="section">
- <div class="wrap">
-  <div class="head"><span class="kicker">Duas frentes</span><h2>Dois públicos, um mesmo método</h2><p class="lead">A Agiliza atua em duas frentes, e somente duas. Cada uma tem o seu público e a sua linguagem.</p></div>
-  <div class="grid-2">
-   <a class="card card-link" href="{link('gov-digital',D)}" style="text-decoration:none;color:inherit">
-    <div class="icon">{I['gov']}</div>
-    <p class="aud">Para gestores e equipes de compras de órgãos públicos</p>
-    <h3>Agiliza Gov Digital</h3>
-    <p>Atuação orientada às contratações públicas federais de soluções que podem ser entregues de forma digital ou remota. Pesquisa baseada em planos de contratação, editais e termos de referência publicados.</p>
-    <span class="more">Conhecer a frente Gov Digital</span>
-   </a>
-   <a class="card card-link" href="{link('supply',D)}" style="text-decoration:none;color:inherit">
-    <div class="icon teal">{I['supply']}</div>
-    <p class="aud">Para compradores corporativos e fornecedores</p>
-    <h3>Agiliza Supply</h3>
-    <p>Fornecimento corporativo entre empresas, orientado pela demanda. A necessidade do comprador vem antes da busca de fornecedores, com qualificação e comparação de condições verificáveis.</p>
-    <span class="more">Conhecer a frente Supply</span>
-   </a>
-  </div>
- </div>
-</section>
-<section class="section soft">
- <div class="wrap">
-  <div class="head"><span class="kicker">Como trabalhamos</span><h2>Um método com registro em cada etapa</h2><p class="lead">O trabalho é orientado por fonte, data e evidência. O que não pode ser verificado não vira afirmação.</p></div>
-  {steps(D)}
-  <p style="margin-top:var(--s6)"><a class="more" href="{link('como-trabalhamos',D)}">Ver o método em detalhe</a></p>
- </div>
-</section>
-<section class="section">
- <div class="wrap">
-  <div class="head"><span class="kicker">Pilares</span><h2>Método, integridade e tecnologia</h2></div>
-  <div class="grid-3">
-   <div class="pillar"><h3>Método</h3><p>Etapas claras, da necessidade à solução, sempre com a origem de cada informação.</p></div>
-   <div class="pillar"><h3>Integridade</h3><p>Sem conflito de interesses, sem vantagens indevidas e com respeito às regras de cada contratação.</p></div>
-   <div class="pillar"><h3>Tecnologia</h3><p>Pesquisa em dados oficiais e registros organizados, com revisão humana do que é produzido com apoio de inteligência artificial.</p></div>
-  </div>
- </div>
-</section>
-<section class="section dark">
- <div class="wrap">
-  <div class="head"><span class="kicker">Governança</span><h2>Privacidade, transparência e integridade</h2><p class="lead">Regras claras fazem parte da proposta, não do rodapé.</p></div>
-  <div class="grid-3">
-   <a class="card card-link" href="{link('privacidade',D)}" style="text-decoration:none"><div class="icon">{I['lock']}</div><h3>Privacidade</h3><p>Dados mínimos, finalidade definida e nenhum cookie de rastreamento.</p><span class="more">Política de privacidade</span></a>
-   <a class="card card-link" href="{link('governanca',D)}" style="text-decoration:none"><div class="icon">{I['eye']}</div><h3>Transparência</h3><p>Identificação empresarial completa e compromisso com fontes verificáveis.</p><span class="more">Governança e integridade</span></a>
-   <a class="card card-link" href="{link('canal-de-relato',D)}" style="text-decoration:none"><div class="icon">{I['shield']}</div><h3>Integridade</h3><p>Um canal para relatar condutas contrárias aos nossos compromissos.</p><span class="more">Canal de relato</span></a>
-  </div>
- </div>
-</section>
-<section class="section">
- <div class="wrap split">
-  <div><span class="kicker">Perguntas frequentes</span><h2>O que é bom saber</h2><p class="lead">Respostas curtas sobre o que a Agiliza é, e o que ainda não é.</p></div>
-  {faq(FAQ_HOME)}
- </div>
-</section>''', ld=faq_ld(FAQ_HOME))
+ home_body(link, I, faq, FAQ_HOME), ld=faq_ld(FAQ_HOME))
 
 # ================= GOV DIGITAL =================
 D = 1
