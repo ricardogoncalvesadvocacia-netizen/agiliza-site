@@ -88,6 +88,17 @@ def home_body(link, I, faq, FAQ_HOME):
  </div>
 </section>
 
+
+<section class="section portal-strip">
+ <div class="wrap">
+  <div class="head3 head3-row"><div><span class="eyebrow">Portal Agiliza</span><h2>Tudo o que você precisa, num só lugar</h2></div><p class="lead">Ferramentas, guias e caminhos para quem compra, quem fornece e quem quer entender as compras públicas.</p></div>
+  <div class="portal-tiles">
+   <a class="ptile pt-f" href="{L('para-fornecedores')}"><span class="pt-ic">{I['people']}</span><span class="pt-k">Portal do fornecedor</span><b>Prepare-se para atender demandas reais</b><span class="pt-d">Checklist de documentação, como funciona e links oficiais.</span><span class="pt-go" aria-hidden="true">→</span></a>
+   <a class="ptile pt-c" href="{L('para-compradores')}"><span class="pt-ic">{I['doc']}</span><span class="pt-k">Portal do comprador</span><b>Monte a sua especificação de compra</b><span class="pt-d">Ferramenta gratuita que roda no seu navegador.</span><span class="pt-go" aria-hidden="true">→</span></a>
+   <a class="ptile pt-k2" href="{L('central')}"><span class="pt-ic">{I['search']}</span><span class="pt-k">Central de conhecimento</span><b>Lei 14.133, glossário e links oficiais</b><span class="pt-d">Guias rápidos com a fonte de cada informação.</span><span class="pt-go" aria-hidden="true">→</span></a>
+  </div>
+ </div>
+</section>
 <section class="section">
  <div class="wrap">
   <div class="head3"><span class="eyebrow">Duas frentes</span><h2>Dois públicos, um mesmo método</h2><p class="lead">A Agiliza atua em duas frentes, e somente duas. Cada uma com o seu público e a sua linguagem.</p></div>

@@ -61,6 +61,68 @@
     });
   });
 
+
+  /* Checklist do fornecedor: medidor de progresso (nada é guardado) */
+  document.querySelectorAll('[data-checklist]').forEach(function (list) {
+    var boxes = list.querySelectorAll('[data-check]');
+    var meter = document.querySelector('[data-meter]');
+    function upd() {
+      var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+      if (meter) {
+        meter.querySelector('.meter-bar span').style.width = Math.round(n / boxes.length * 100) + '%';
+        meter.querySelector('[data-meter-n]').textContent = n;
+      }
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', upd); });
+    upd();
+  });
+
+  /* Montador de especificação: texto gerado só no navegador */
+  document.querySelectorAll('[data-spec]').forEach(function (box) {
+    var form = box.querySelector('[data-spec-form]');
+    var out = box.querySelector('[data-spec-out]');
+    var copy = box.querySelector('[data-copy]');
+    var st = box.querySelector('[data-copy-status]');
+    var vazio = out.textContent;
+    function render() {
+      var lines = [];
+      form.querySelectorAll('[data-k]').forEach(function (el) {
+        var v = el.value.trim();
+        if (!v) return;
+        var k = el.getAttribute('data-k');
+        if (el.tagName === 'TEXTAREA' && v.indexOf('\n') > -1) {
+          lines.push(k + ':'); v.split('\n').forEach(function (l) { if (l.trim()) lines.push('  - ' + l.trim()); });
+        } else { lines.push(k + ': ' + v); }
+      });
+      out.textContent = lines.length ? 'ESPECIFICAÇÃO DE COMPRA\n\n' + lines.join('\n') : vazio;
+    }
+    form.addEventListener('input', render);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    copy.addEventListener('click', function () {
+      var txt = out.textContent;
+      if (txt === vazio) { st.textContent = 'Preencha pelo menos um campo antes de copiar.'; return; }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(function () { st.textContent = 'Especificação copiada.'; }, function () { st.textContent = 'Não foi possível copiar. Selecione o texto e copie manualmente.'; });
+      } else { st.textContent = 'Selecione o texto e copie manualmente.'; }
+    });
+  });
+
+  /* Busca da Central de conhecimento */
+  var filtro = document.querySelector('[data-filter]');
+  if (filtro) {
+    var itens = document.querySelectorAll('[data-filter-item]');
+    var cont = document.querySelector('[data-filter-n]');
+    var norm = function (t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+    filtro.addEventListener('input', function () {
+      var q = norm(filtro.value.trim()), n = 0;
+      itens.forEach(function (it) {
+        var ok = !q || norm(it.getAttribute('data-text')).indexOf(q) > -1;
+        it.hidden = !ok; if (ok) n++;
+      });
+      cont.textContent = q ? n + (n === 1 ? ' resultado' : ' resultados') : '';
+    });
+  }
+
   /* Formulários institucionais (contato e relato) */
   document.querySelectorAll('form[data-mailto]').forEach(function (form) {
     var status = form.querySelector('.status');

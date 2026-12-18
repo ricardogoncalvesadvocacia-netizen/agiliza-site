@@ -10,6 +10,7 @@ Edite os textos aqui e rode de novo. Não há dependências além do Python 3.
 import json, os, sys, shutil, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from home_v3 import home_body
+from portal_v3 import comprador_body, fornecedor_body, central_body
 
 PREVIEW = '--preview' in sys.argv
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -54,7 +55,7 @@ I = {
 }
 
 # ---------- navegação ----------
-NAV = [('gov-digital','Gov Digital'),('supply','Supply'),('como-trabalhamos','Como trabalhamos'),('sobre','Sobre'),('governanca','Governança')]
+NAV = [('para-fornecedores','Fornecedores'),('para-compradores','Compradores'),('gov-digital','Gov Digital'),('supply','Supply'),('central','Central'),('sobre','Sobre')]
 
 def rel(depth):
     return '../' * depth
@@ -90,7 +91,7 @@ def footer(depth):
     <address>Agiliza Consultoria e Gestão Ltda.<br>CNPJ 44.167.060/0001-79<br>São Luís – MA · desde 2021</address>
    </div>
    <div><h2>Frentes</h2><ul><li><a href="{L('gov-digital')}">Agiliza Gov Digital</a></li><li><a href="{L('supply')}">Agiliza Supply</a></li><li><a href="{L('como-trabalhamos')}">Como trabalhamos</a></li></ul></div>
-   <div><h2>Públicos</h2><ul><li><a href="{L('para-compradores')}">Para compradores</a></li><li><a href="{L('para-fornecedores')}">Para fornecedores</a></li><li><a href="{L('sobre')}#dados-cadastrais">Dados cadastrais</a></li></ul></div>
+   <div><h2>Portal</h2><ul><li><a href="{L('para-fornecedores')}">Portal do fornecedor</a></li><li><a href="{L('para-compradores')}">Portal do comprador</a></li><li><a href="{L('central')}">Central de conhecimento</a></li><li><a href="{L('sobre')}#dados-cadastrais">Dados cadastrais</a></li></ul></div>
    <div><h2>Institucional</h2><ul><li><a href="{L('governanca')}">Governança e integridade</a></li><li><a href="{L('privacidade')}">Política de privacidade</a></li><li><a href="{L('canal-de-relato')}">Canal de relato</a></li><li><a href="{L('contato')}">Contato</a></li></ul></div>
   </div>
   <div class="legal"><span>© 2026 Agiliza Consultoria e Gestão Ltda. Todos os direitos reservados.</span><span>Este site não usa cookies de rastreamento nem pixels de publicidade.</span></div>
@@ -320,58 +321,18 @@ add('supply','Agiliza Supply',
 </section>
 <section class="section"><div class="wrap split"><div><h2>Perguntas frequentes</h2></div>{faq(FAQ_SUP)}</div></section>''', ld=faq_ld(FAQ_SUP))
 
-# ================= COMPRADORES =================
-add('para-compradores','Para compradores',
- 'Como a Agiliza trata uma necessidade de compra corporativa: demanda antes do fornecedor, análise de condições verificáveis e rastreabilidade de cada etapa.',
- page_head('Para compradores','O modelo de fornecimento orientado pela demanda, explicado para quem compra.',D,'Sou comprador') + f'''
-<section class="section">
- <div class="wrap split">
-  <div class="prose">
-   <h2>Por que começar pela necessidade</h2>
-   <p>Quando a busca começa pelo fornecedor, a compra tende a se adaptar ao que já está disponível. Começando pela necessidade, a especificação conduz a busca, e a comparação passa a ser feita sobre o que realmente importa.</p>
-   <h2>Como se organiza a análise de condições</h2>
-   <ul class="ticks">
-    <li>Especificação acordada antes da busca</li>
-    <li>Condições de cada fornecedor registradas com origem e validade</li>
-    <li>Comparação apenas entre condições verificáveis</li>
-    <li>Diferença clara entre preço público, proposta comercial e simulação</li>
-   </ul>
-   <h2>Rastreabilidade</h2>
-   <p>Cada informação usada na análise guarda sua fonte, a data em que foi obtida e a evidência correspondente. Assim é possível revisar qualquer decisão depois.</p>
-  </div>
-  <aside class="aside"><div class="note"><p><strong>Nesta fase</strong>, a Agiliza não recebe pedidos de cotação nem realiza vendas por este site. Os canais serão informados aqui quando estiverem disponíveis.</p></div>
-  <p style="margin-top:var(--s5)"><a class="more" href="{link('supply',D)}">Conhecer a frente Supply</a></p></aside>
- </div>
-</section>''', cur='supply')
-
-# ================= FORNECEDORES =================
-add('para-fornecedores','Para fornecedores',
- 'O papel do fornecedor no método da Agiliza: documentação empresarial, critérios gerais de qualificação e como acompanhar a abertura dos canais institucionais.',
- page_head('Para fornecedores','O papel do fornecedor no método da Agiliza e os critérios gerais de qualificação.',D,'Sou fornecedor') + f'''
-<section class="section">
- <div class="wrap split">
-  <div class="prose">
-   <h2>O papel do fornecedor</h2>
-   <p>No método da Agiliza, o fornecedor é procurado a partir de uma demanda concreta. Por isso, conta mais a aderência à necessidade e a qualidade da informação apresentada do que a extensão de um portfólio.</p>
-   <h2>Documentação empresarial</h2>
-   <p>Manter a documentação em dia é o que permite uma qualificação rápida e segura. Em geral, são observados:</p>
-   <ul class="ticks">
-    <li>Inscrição no CNPJ e atos constitutivos atualizados</li>
-    <li>Regularidade fiscal federal, estadual e municipal</li>
-    <li>Regularidade com o FGTS e certidão trabalhista</li>
-    <li>Capacidade de emitir nota fiscal compatível com o fornecimento</li>
-   </ul>
-   <h2>Critérios gerais de qualificação</h2>
-   <ul class="ticks">
-    <li>Aderência à especificação da demanda</li>
-    <li>Capacidade de atendimento e área de cobertura</li>
-    <li>Condições comerciais claras, com validade definida</li>
-    <li>Garantia, suporte e pós-venda, quando aplicáveis</li>
-   </ul>
-  </div>
-  <aside class="aside"><div class="note"><p><strong>Como acompanhar.</strong> Ainda não há cadastro de fornecedores pelo site. A abertura dos canais institucionais será informada nesta página.</p></div></aside>
- </div>
-</section>''', cur='supply')
+# ================= PORTAL (v3) =================
+_b, _f = comprador_body(link, I, faq, crumbs)
+add('para-compradores','Portal do comprador',
+ 'Portal do comprador da Agiliza: monte a sua especificação de compra, entenda o método orientado pela demanda e a diferença entre preço público, proposta e simulação.',
+ _b, cur='para-compradores', ld=faq_ld(_f))
+_b, _f = fornecedor_body(link, I, faq, crumbs)
+add('para-fornecedores','Portal do fornecedor',
+ 'Portal do fornecedor da Agiliza: como atender demandas reais, checklist de documentação, links oficiais e manifestação de interesse.',
+ _b, cur='para-fornecedores', ld=faq_ld(_f))
+add('central','Central de conhecimento',
+ 'Guias rápidos da Lei 14.133/2021, glossário de compras públicas e diretório de links oficiais, organizados pela Agiliza.',
+ central_body(link, I, faq, crumbs), cur='central')
 
 # ================= COMO TRABALHAMOS =================
 add('como-trabalhamos','Como trabalhamos',
@@ -532,7 +493,7 @@ def build():
     h = h.replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex">')
     h = h.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/')
     h = h.replace('<link rel="canonical" href="https://agilizaconsultoria.com.br/404/">\n', '')
-    for s, _ in NAV + [('contato',''),('para-compradores',''),('para-fornecedores',''),('privacidade',''),('canal-de-relato','')]:
+    for s, _ in NAV + [('contato',''),('como-trabalhamos',''),('governanca',''),('privacidade',''),('canal-de-relato','')]:
         h = h.replace(f'href="{s}/', f'href="/{s}/')
     h = h.replace('href="./"', 'href="/"').replace('href="sobre/#', 'href="/sobre/#')
     open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(h)
