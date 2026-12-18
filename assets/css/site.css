@@ -584,3 +584,4 @@ legend{font-weight:600;margin-bottom:6px;padding:0}
 .r-tag{display:inline-block;padding:3px 10px;border-radius:99px;background:#e9eef6;color:#1f3b63;font-size:.8rem;font-weight:600}
 .r-item a{font-weight:600}
 @media (max-width:640px){.radar-form>div{min-width:100%}.radar-form .r-btn .btn{width:100%}}
+.r-copy{font:inherit;font-size:.85rem;font-weight:600;padding:4px 12px;min-height:36px;border-radius:99px;cursor:pointer;background:transparent;color:#1d6d90;border:1.5px solid currentColor}

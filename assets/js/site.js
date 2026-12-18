@@ -156,12 +156,21 @@
       a.appendChild(m);
       var foot = el('div', 'r-meta');
       foot.appendChild(el('span', 'r-tag', 'PNCP ' + (c.numeroControlePNCP || '')));
+      var l = null;
       if (o.cnpj && c.anoCompra && c.sequencialCompra) {
-        var l = el('a', null, 'Abrir no PNCP');
+        l = el('a', null, 'Abrir no PNCP');
         l.href = 'https://pncp.gov.br/app/editais/' + o.cnpj + '/' + c.anoCompra + '/' + c.sequencialCompra;
         l.target = '_blank'; l.rel = 'noopener';
         foot.appendChild(l);
       }
+      var cp = el('button', 'r-copy', 'Copiar para a Central');
+      cp.type = 'button';
+      cp.addEventListener('click', function () {
+        var txt = ['PNCP: ' + (c.numeroControlePNCP || ''), 'Órgão: ' + (o.razaoSocial || '') + (u.nomeUnidade ? ' / ' + u.nomeUnidade : '') + (o.cnpj ? ' (CNPJ ' + o.cnpj + ')' : ''), 'Objeto: ' + (c.objetoCompra || '').replace(/\s+/g, ' '), 'Modalidade: ' + (c.modalidadeNome || ''), 'Encerramento: ' + fmtD(c.dataEncerramentoProposta), 'Valor estimado: ' + fmtV(c.valorTotalEstimado), 'Link: ' + (l ? l.href : '')].join('\n');
+        var done = function () { cp.textContent = 'Copiado'; setTimeout(function () { cp.textContent = 'Copiar para a Central'; }, 2000); };
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function () { cp.textContent = 'Não foi possível copiar'; });
+      });
+      foot.appendChild(cp);
       a.appendChild(foot);
       return a;
     };
